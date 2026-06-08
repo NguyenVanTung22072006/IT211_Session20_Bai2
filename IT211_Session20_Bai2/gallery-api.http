@@ -1,0 +1,48 @@
+### Login admin
+POST http://localhost:8080/api/gallery/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+### Login artist
+POST http://localhost:8080/api/gallery/auth/login
+Content-Type: application/json
+
+{
+  "username": "artist",
+  "password": "123456"
+}
+
+### Get artworks as admin
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer {{admin_access_token}}
+
+### Get artworks as artist
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer {{artist_access_token}}
+
+### Get artworks without token
+GET http://localhost:8080/api/gallery/artworks
+
+### Refresh token
+POST http://localhost:8080/api/gallery/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{artist_refresh_token}}"
+}
+
+### Logout
+POST http://localhost:8080/api/gallery/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "{{artist_refresh_token}}"
+}
+
+### Get artworks with revoked token
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer {{artist_access_token}}
